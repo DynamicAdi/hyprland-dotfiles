@@ -1,0 +1,108 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono Nerd Font", Arial, sans-serif;
+    font-size: 1rem;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: white;
+}
+
+window#waybar > box {
+    padding: 8px; /* Applies 10px padding to all sides inside the main bar container */
+    padding-bottom: 0;
+}
+
+tooltip {
+  background: @background;
+  border-radius: 20px;
+}
+tooltip label {
+  padding: 0px 10px;
+  color: @on_surface;
+}
+
+#cpu, #memory, #network,#custom-arch, #temprature, #clock, #battery {
+    margin: 0px 0px;
+}
+
+#custom-arch {
+   background: @on_secondary_fixed;
+   color: @secondary;
+   padding: 0px 1.1rem 0px 0.8rem;
+   border-radius: 100px;
+}
+
+
+#workspaces button {
+    padding: 4px 6px;
+}
+
+#workspaces button:hover {
+    background: inherit; /* Inherit the background from the normal state */
+    box-shadow: inherit; /* Remove any predefined shadow effects */
+    text-shadow: inherit; /* Remove any predefined text shadow effects */
+    border: inherit; /* Inherit the border from the normal state */
+    color: @tertiary_container;
+    transition: none;
+}
+
+#workspaces {
+    background-color: @primary;
+    color: @primary_container;
+    border-radius: 100px;
+    padding: 2px 10px 2px 6px;
+}
+
+
+#mode, #clock, #battery {
+    padding: 0 10px;
+}
+
+#clock {
+    background-color: @tertiary;
+    color: @tertiary_container;
+    border-radius: 100px;
+    padding: 3px 1.2rem;
+    font-weight: 600;
+}
+
+#battery {
+    background-color: @on_primary_fixed;
+    color: @on_surface;
+    border-radius: 100px;
+    padding: 0px 1.3rem;    
+}
+
+#battery.charging {
+    color: white;
+    background-color: #26A65B;
+}
+
+#network {
+    background-color: @secondary;
+    color: @secondary_container;
+    border-radius: 100px;
+    padding: 3px 1rem;
+    font-weight: 600;   
+}
+
+#cpu, #temperature, #memory {
+    background-color: @background;
+    color: @tertiary;
+    padding: 0 1rem;
+    border-radius: 100px;
+}
+
+#temperature.critical {
+    color: red;
+}
+
+#temperature.warning {
+    color: orange
+}

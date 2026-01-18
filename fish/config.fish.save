@@ -1,0 +1,14 @@
+alias ls="eza -l --icons"
+alias cat="bat"
+
+function __hex_preview --on-event fish_postexec
+    set token (commandline -t)
+    if string match -rq '^#?[0-9A-Fa-f]{6}$' -- $token
+        preview_color $token
+    end
+end
+
+set -g fish_greet
+starship init fish | source
+set -U fish_correct_spelling 1
+
